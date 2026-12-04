@@ -47,3 +47,7 @@ Thumbs.db
 .tox/
 .pytest_cache/
 htmlcov/
+
+# Local downloads and secrets
+downloads/
+.env

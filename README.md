@@ -1,49 +1,41 @@
-# Hamodi Internet Download Manager (HamodIDM) 🎬
+# HamodIDM | Python media download utility
 
-**Hamodi Internet Download Manager (HamodIDM)** is a simple and portable tool for downloading videos directly from the internet.  
-It comes as a ready-to-use **Windows .exe file** – no Python or extra setup required.
+A command-line utility for saving authorized online media using Python, yt-dlp and FFmpeg. Originally developed as a personal software project; recent maintenance changes are AI-assisted.
 
----
+[![Tests](https://github.com/itshamodi2005/HamodIDM/actions/workflows/tests.yml/badge.svg)](https://github.com/itshamodi2005/HamodIDM/actions/workflows/tests.yml)
 
-## 🚀 Features
-- Download videos in **MP4** with the best available quality  
-- No installation needed – just run the `.exe`  
-- Automatically creates a **downloads/** folder  
-- Simple terminal-based interface  
-- Includes **ffmpeg** (no external installation required)  
+## Features
 
----
+- Interactive terminal prompts, output directory selection and download progress.
+- HTTP(S) input validation and readable error handling in the current source.
+- FFmpeg merging when available. Output format depends on the available media streams.
+- Only download media you own or have permission to save; respect the applicable terms and copyright.
 
-## 📥 How to Use (Windows .exe)
-1. Go to the [Releases](../../releases) page.  
-2. Download the latest **HamodIDM.exe** (or the zip version).  
-3. If you downloaded the zip, extract it.  
-4. Run `HamodIDM.exe`.  
-5. Paste the video link when prompted.  
-6. The file will be saved inside a **downloads/** folder.  
+## Run from source
 
----
+Python 3.11 recommended. Install FFmpeg separately and ensure its executables are on PATH, or provide the existing bundled directory locally.
 
-## 📂 Output
-- Files are saved in a **downloads/** folder in the same directory as the `.exe`.  
-- Videos are automatically named based on their original title.  
-- ⚠ **Note:** Not all media players support every format. For best results, use **VLC Media Player**.  
+```bash
+python -m pip install -r requirements.txt
+python my_idm.py
+```
 
----
+The default downloads directory is relative to the current working directory.
 
-## 🔧 Technical Details
-- Built with **Python 3.11+, yt-dlp, and PyInstaller**  
-- Uses **ffmpeg** internally for merging audio & video  
-- Portable build → works without installing Python or ffmpeg  
+## Windows release
 
----
+The original [v1.0.0 release](https://github.com/itshamodi2005/HamodIDM/releases/tag/v1.0.0) includes a Windows executable. It predates the recent source changes and has not been rebuilt or independently verified in this update. Do not treat it as a tested build of the current code.
 
-## 🔒 Security
-Windows or antivirus may warn about `.exe` files downloaded from the internet.  
-- All official builds are only published on this repository’s [Releases](../../releases) page.  
-- For extra assurance, you can scan the file on [VirusTotal](https://www.virustotal.com/).  
+The existing PyInstaller specification expects local FFmpeg and FFprobe Windows binaries in the ffmpeg_bin directory. Follow their applicable redistribution license terms before packaging.
 
----
+## Automated checks
 
-## 👤 Author
-Developed by **Mohammed Abbas (Hamodi)**  
+```bash
+python -m unittest discover -s tests -v
+```
+
+Tests validate input handling, download configuration and mocked downloader calls. They do not download media or validate the packaged executable.
+
+## Author
+
+Mohamad Abbas · [Portfolio](https://itshamodi2005.github.io/portfolio-website/)
